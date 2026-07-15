@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stellar Orbit Simulator</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+      background-color: #000;
+      color: #00ffcc;
+    }
+    #container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #ui {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 10;
+      color: #00ffcc;
+      font-size: 16px;
+      font-family: 'Courier New', Courier, monospace;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 15px;
+      border-radius: 5px;
+      width: 300px;
+    }
+    .control {
+      margin-bottom: 1.5em;
+    }
+    .control label {
+      display: block;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+    .control input, .control button {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 5px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+      width: 100%;
+    }
+    .control input[type="range"] {
+      width: 100%;
+    }
+    .control input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #00ffcc;
+      cursor: pointer;
+    }
+    .control input[type="range"]::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #00ffcc;
+      cursor: pointer;
+    }
+    .control input[type="range"]:hover {
+      background-color: rgba(0, 255, 204, 0.3);
+    }
+    .control input:focus, .control button:hover {
+      background-color: rgba(0, 255, 204, 0.2);
+      transform: scale(1.05);
+    }
+    .control span {
+      margin-left: 10px;
+      font-size: 14px;
+    }
+    #description {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      text-align: center;
+      color: #00ffcc;
+      font-size: 18px;
+      font-family: 'Courier New', Courier, monospace;
+      background: rgba(0, 0, 0, 0.85);
+      padding: 10px;
+    }
+    #instructions {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #00ffcc;
+    }
+  </style>
+</head>
+<body>
+  <div id="description">
+    Explore the motion of celestial bodies in a 3D stellar orbit simulation. Use the controls on the left to adjust the simulation.
+  </div>
+  <div id="ui">
+    <div class="control">
+      <label for="speed">Simulation Speed:</label>
+      <input type="range" id="speed" min="0.1" max="5.0" step="0.1" value="1.0" aria-label="Adjust simulation speed">
+      <span id="speed-val">1.0</span>
+    </div>
+    <div class="control">
+      <label for="reset-camera">Camera Control:</label>
+      <button id="reset-camera">Reset Camera</button>
+    </div>
+    <div class="control">
+      <label for="pause-resume">Pause/Resume:</label>
+      <button id="pause-resume">Pause</button>
+    </div>
+    <div class="control">
+      <label for="restart-simulation">Restart Simulation:</label>
+      <button id="restart-simulation">Restart</button>
+    </div>
+    <div id="instructions">
+      <strong>Instructions:</strong>
+      <ul>
+        <li>Use the slider to adjust simulation speed.</li>
+        <li>Click "Reset Camera" to return to the default view.</li>
+        <li>Pause or resume the simulation with the corresponding button.</li>
+        <li>Click "Restart" to reset the simulation.</li>
+      </ul>
+    </div>
+  </div>
+  <div id="container"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
